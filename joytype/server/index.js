@@ -10,6 +10,7 @@ const bcrypt = require('bcryptjs');
 const db = require('./db');
 const seed = require('./seed');
 const attachHeoOnline = require('./heo-online');
+const attachHeoTts = require('./heo-tts');
 const { rng, shuffle, drill, VI_WORDS, EN_WORDS, VI_SENT, EN_SENT, W1K, HOME, BASE_WPM } = require('./curriculum');
 
 const PORT = Number(process.env.PORT || 3000);
@@ -32,6 +33,7 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
       imgSrc: ["'self'", 'data:', 'blob:'],
+      mediaSrc: ["'self'", 'data:', 'blob:', 'https://translate.google.com'],
       connectSrc: ["'self'", 'ws:', 'wss:'],
       upgradeInsecureRequests: COOKIE_SECURE ? [] : null,
     },
@@ -550,6 +552,7 @@ api.get('/health', (req, res) => res.json({ ok: true, db: db.isPg ? 'postgres' :
 
 app.use('/api/v1', api);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Không tìm thấy API.' }));
+attachHeoTts(app);
 app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: process.env.NODE_ENV === 'production' ? '7d' : 0, index: 'index.html', redirect: true }));
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, '..', 'public', 'index.html')));
 
