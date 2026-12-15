@@ -114,7 +114,7 @@ function heoBanner() {
   return `<div class="panel row" style="margin-top:18px;background:linear-gradient(135deg,#fff5d6 0%,#ffe3a3 100%);border:3px solid #ffc83d">
     <img src="/heo-phu-ho/img/mascot.webp" alt="Heo Phú Hộ" style="height:130px;width:auto;flex:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))">
     <div style="flex:1;min-width:220px">
-      <div style="margin-bottom:4px"><span class="ribbon small" style="background:linear-gradient(180deg,#e0242d,#b51018)">BẢN MỚI VER 2.1 · GIỌNG ĐỌC ĐA TRÌNH DUYỆT</span></div>
+      <div style="margin-bottom:4px"><span class="ribbon small" style="background:linear-gradient(180deg,#e0242d,#b51018)">BẢN MỚI VER 2.2 · GIỌNG ĐỌC MÁY CHỦ</span></div>
       <h2 style="margin:4px 0;color:#9e0f15">Heo Phú Hộ – Bàn cờ tài chính cho trẻ em</h2>
       <p style="font-weight:700;color:#5a280c;margin:4px 0 12px">Tung xúc xắc, quản lý tiền tiêu vặt, mua tài sản sinh lời, nghe cô quản trò dẫn chuyện tiếng Việt và mở phòng chơi Online cùng bạn bè!</p>
       <a class="btn" href="/heo-phu-ho/" style="background:linear-gradient(180deg,#ffcf40,#f5a600);color:#4a2100">${ICON.play} Chơi Heo Phú Hộ ngay</a>

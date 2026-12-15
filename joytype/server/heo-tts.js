@@ -1,21 +1,58 @@
-// Endpoint TTS cho game "Heo Phú Hộ ver 2.1" (/heo-phu-ho/tts/ping & /heo-phu-ho/tts).
-// - Khi Edge Neural TTS (vi-VN-HoaiMyNeural) khả dụng hoặc bật HEO_TTS_SERVER=true:
-//   /heo-phu-ho/tts/ping trả { ok: true } để mọi trình duyệt dùng chung giọng server (có cache RAM).
-// - Khi Edge Neural TTS bị chặn trên mạng hiện tại:
-//   /heo-phu-ho/tts/ping trả { ok: false } để Edge/Safari ưu tiên giọng nữ bản địa ('local') 0ms,
-//   còn Chrome dùng Google TTS ('gg') mượt qua <meta name="referrer" content="no-referrer">.
+// Máy chủ giọng đọc cô quản trò cho game "Heo Phú Hộ ver 2.2" (/heo-phu-ho/tts & /tts).
+// - Bản ver 2.2 dùng thống nhất giọng đọc từ máy chủ (VO.eng() -> 'srv' khi tts/ping trả { ok: true }).
+// - Ưu tiên Microsoft Edge Neural TTS (vi-VN-HoaiMyNeural), tự động dự phòng Google Vietnamese TTS.
+// - Lưu cache 2 tầng: RAM (LRU) + đĩa (data/tts-cache/*.mp3) và hỗ trợ HTTP Byte-Range cho Safari/iOS.
 
-const CACHE_MAX = 200;
-const cache = new Map(); // text -> Buffer (audio/mpeg)
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const CACHE_MAX = 300;
+const CACHE_DIR = path.join(__dirname, '..', 'data', 'tts-cache');
+const memCache = new Map(); // hash -> Buffer (audio/mpeg)
 let hoaiMyReady = false;
+let ttsAvailable = true;
 
-function putCache(key, buf) {
-  if (cache.has(key)) cache.delete(key);
-  cache.set(key, buf);
-  if (cache.size > CACHE_MAX) {
-    const oldest = cache.keys().next().value;
-    cache.delete(oldest);
+try {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+} catch {}
+
+function keyHash(text) {
+  return crypto.createHash('sha1').update('vi:' + text).digest('hex');
+}
+
+function getCached(hash) {
+  if (memCache.has(hash)) {
+    const buf = memCache.get(hash);
+    memCache.delete(hash);
+    memCache.set(hash, buf);
+    return buf;
   }
+  const file = path.join(CACHE_DIR, hash + '.mp3');
+  try {
+    if (fs.existsSync(file)) {
+      const buf = fs.readFileSync(file);
+      if (buf.length > 128) {
+        putMemCache(hash, buf);
+        return buf;
+      }
+    }
+  } catch {}
+  return null;
+}
+
+function putMemCache(hash, buf) {
+  if (memCache.has(hash)) memCache.delete(hash);
+  memCache.set(hash, buf);
+  if (memCache.size > CACHE_MAX) {
+    memCache.delete(memCache.keys().next().value);
+  }
+}
+
+function saveCache(hash, buf) {
+  putMemCache(hash, buf);
+  const file = path.join(CACHE_DIR, hash + '.mp3');
+  fs.promises.writeFile(file, buf).catch(() => {});
 }
 
 function splitChunks(text, max = 180) {
@@ -72,31 +109,73 @@ async function synthGoogleFallback(text) {
   return bufs.length ? Buffer.concat(bufs) : null;
 }
 
+function sendAudio(req, res, buf) {
+  res.set({
+    'Access-Control-Allow-Origin': '*',
+    'Content-Type': 'audio/mpeg',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=86400',
+  });
+  const range = req.headers.range;
+  if (range) {
+    const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (m) {
+      const start = m[1] ? parseInt(m[1], 10) : 0;
+      const end = m[2] ? Math.min(parseInt(m[2], 10), buf.length - 1) : buf.length - 1;
+      if (start <= end && start < buf.length) {
+        res.status(206).set({
+          'Content-Range': `bytes ${start}-${end}/${buf.length}`,
+          'Content-Length': String(end - start + 1),
+        });
+        return res.end(buf.subarray(start, end + 1));
+      }
+    }
+  }
+  res.set('Content-Length', String(buf.length));
+  return res.end(buf);
+}
+
 function attachHeoTts(app) {
-  // Dò nền giọng HoaiMy khi khởi động (không chặn tiến trình mở cổng).
+  // Khởi động dò sẵn giọng đọc và nạp câu chào vào cache.
   setTimeout(async () => {
-    const buf = await synthHoaiMy('Chào con!', 3500);
+    const welcome = 'Chào con! Cô sẽ dẫn trò chơi và đọc các thẻ cho con nghe nhé.';
+    const h = keyHash(welcome);
+    let buf = await synthHoaiMy(welcome, 3500);
     if (buf) {
       hoaiMyReady = true;
-      putCache('Chào con!', buf);
+      ttsAvailable = true;
+      saveCache(h, buf);
+      return;
     }
-  }, 200).unref();
+    try {
+      buf = getCached(h) || await synthGoogleFallback(welcome);
+      if (buf) {
+        ttsAvailable = true;
+        saveCache(h, buf);
+      }
+    } catch {
+      // Nếu lúc mở server chưa có mạng, vẫn để ping thử lại khi có request.
+    }
+  }, 150).unref();
 
-  app.get('/heo-phu-ho/tts/ping', (req, res) => {
-    const forceSrv = process.env.HEO_TTS_SERVER === 'true';
-    res.set('Cache-Control', 'no-store');
-    res.json({ ok: hoaiMyReady || forceSrv, engine: hoaiMyReady ? 'hoaimy' : (forceSrv ? 'google-proxy' : 'client') });
-  });
+  const handlePing = (req, res) => {
+    res.set({
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': 'no-store',
+    });
+    res.json({
+      ok: ttsAvailable,
+      engine: hoaiMyReady ? 'hoaimy' : 'google-vi',
+    });
+  };
 
-  app.get('/heo-phu-ho/tts', async (req, res) => {
+  const handleTts = async (req, res) => {
     const text = String(req.query.t || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
     if (!text) return res.status(400).end();
 
-    const hit = cache.get(text);
-    if (hit) {
-      res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=86400' });
-      return res.send(hit);
-    }
+    const h = keyHash(text);
+    const hit = getCached(h);
+    if (hit) return sendAudio(req, res, hit);
 
     try {
       let buf = hoaiMyReady ? await synthHoaiMy(text, 4500) : null;
@@ -105,14 +184,16 @@ function attachHeoTts(app) {
         buf = await synthGoogleFallback(text);
       }
       if (!buf || !buf.length) return res.status(503).end();
-      putCache(text, buf);
-      res.set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=86400' });
-      res.send(buf);
+      ttsAvailable = true;
+      saveCache(h, buf);
+      return sendAudio(req, res, buf);
     } catch {
-      res.status(502).end();
+      return res.status(502).end();
     }
-  });
+  };
+
+  app.get(['/heo-phu-ho/tts/ping', '/tts/ping'], handlePing);
+  app.get(['/heo-phu-ho/tts', '/tts'], handleTts);
 }
 
 module.exports = attachHeoTts;
-
