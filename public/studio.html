@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử code miễn phí – JOYCODER</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+<link rel="stylesheet" href="/vendor/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/vendor/blockly/blockly_compressed.js"></script>
+<script src="/vendor/blockly/blocks_compressed.js"></script>
+<script src="/vendor/blockly/python_compressed.js"></script>
+<script src="/vendor/blockly/msg/vi.js"></script>
+<script src="/vendor/codemirror/lib/codemirror.js"></script>
+<script src="/vendor/codemirror/mode/python/python.js"></script>
+<script src="/vendor/codemirror/mode/clike/clike.js"></script>
+<script src="/vendor/codemirror/addon/selection/active-line.js"></script>
+<script src="/js/studio/templates.js"></script>
+</head>
+<body>
+<div class="play-wrap">
+  <div class="cta-strip">🎓 Sân chơi code miễn phí – không cần đăng nhập. Muốn học bài bản có video, nhiệm vụ và chấm tự động? <a href="/#khoa-hoc"><b>Xem các khóa học</b></a></div>
+  <div class="play-bar">
+    <span class="title">🎮 Sân chơi code</span>
+    <button class="btn small ghost js-new">📂 Mở game mẫu / dự án mới</button>
+    <input class="js-title" value="Dự án của em" style="width:200px" aria-label="Tên dự án">
+    <button class="btn small ghost js-save">💾 Lưu</button>
+    <button class="btn small ghost js-mine" hidden>🗂 Dự án của tôi</button>
+    <button class="btn small ghost js-export">⬇ Tải về</button>
+    <label class="btn small ghost">⬆ Mở file<input type="file" class="js-import" accept=".joy,.json,.py,.cpp,.cc,.c,.txt" hidden></label>
+    <span class="muted small js-where"></span>
+  </div>
+  <div class="play-main" id="studio"></div>
+</div>
+<script type="module" src="/js/pages/playground.js"></script>
+</body>
+</html>

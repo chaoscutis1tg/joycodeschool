@@ -1,0 +1,13 @@
+services:
+  joycoder:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    env_file: .env
+    environment:
+      - DATA_DIR=/data
+      - HOST=0.0.0.0
+    volumes:
+      - joycoder-data:/data
+volumes:
+  joycoder-data:

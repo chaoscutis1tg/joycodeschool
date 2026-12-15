@@ -1,0 +1,33 @@
+# Chạy JOYTYPE + PostgreSQL bằng một lệnh:  docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: joytype
+      POSTGRES_USER: joytype
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-doi_mat_khau_nay}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U joytype -d joytype"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://joytype:${POSTGRES_PASSWORD:-doi_mat_khau_nay}@db:5432/joytype
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+
+volumes:
+  pgdata:

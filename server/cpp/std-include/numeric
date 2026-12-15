@@ -1,0 +1,3 @@
+// JOYCODER: thêm __gcd giống GCC
+#include_next <numeric>
+#include <bits/jc_gcd.h>

@@ -1,0 +1,27 @@
+{
+  "name": "joytype",
+  "version": "1.0.0",
+  "description": "JOYTYPE – Gõ 10 ngón, chơi vui mỗi ngày. Nền tảng game luyện gõ bàn phím cho trẻ em.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "make-admin": "node server/make-admin.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^13.2.0",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.4"
+  }
+}

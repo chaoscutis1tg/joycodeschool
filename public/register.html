@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+<link rel="stylesheet" href="/css/app.css"><title>Đăng ký tài khoản – JOYCODER</title></head><body>
+<main class="page"><div class="card login-box reg-box">
+  <h2>Đăng ký tài khoản học sinh</h2>
+  <p class="muted small">Miễn phí. Có tài khoản, em lưu được dự án, học khóa miễn phí và thi đấu trên <b>Lôi Đài</b>. Đã có tài khoản? <a href="/dang-nhap">Đăng nhập</a></p>
+  <form id="f" novalidate>
+    <label class="field"><span>Họ và tên *</span><input name="full_name" autocomplete="name" placeholder="Nguyễn Văn An" required></label>
+    <div class="grid2">
+      <label class="field"><span>Lớp *</span><input name="school_grade" placeholder="5A, Lớp 7…" required></label>
+      <label class="field"><span>Trường *</span><input name="school" placeholder="THCS Nguyễn Du" required></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>Số điện thoại phụ huynh *</span><input name="guardian_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912345678" required></label>
+      <label class="field"><span>Hòm thư (email) *</span><input name="email" type="email" autocomplete="email" placeholder="ten@gmail.com" required></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>Tên đăng nhập *</span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="anvn" required><small class="js-uhint muted"></small></label>
+      <label class="field"><span>Mật khẩu * (ít nhất 6 ký tự)</span><input name="password" type="password" autocomplete="new-password" required></label>
+    </div>
+    <label class="row consent"><input type="checkbox" name="consent"> <span>Phụ huynh đã biết và đồng ý cho em tạo tài khoản học tập tại JOYCODER.</span></label>
+    <button class="btn big" style="width:100%;justify-content:center;margin-top:10px">🚀 Tạo tài khoản</button>
+    <p class="err small" id="err"></p>
+  </form>
+</div></main>
+<script type="module" src="/js/pages/register.js"></script></body></html>

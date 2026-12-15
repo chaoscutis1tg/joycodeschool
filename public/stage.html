@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎮 Sân khấu – JOYCODER</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1729; color: #e2e8f0; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: #1d2a4d; font-size: 14px; }
+  .bar b { margin-right: auto; }
+  button, select { font: inherit; font-size: 13px; border: 0; border-radius: 7px; padding: 6px 11px; cursor: pointer; background: #28365e; color: #fff; }
+  .run { background: #16a34a; } .stop { background: #ef4444; }
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 8px; }
+  canvas { max-width: 100%; max-height: 100%; aspect-ratio: 4 / 3; width: 100%; height: auto; background: #000; border-radius: 10px; outline: none; }
+  @media (min-aspect-ratio: 4/3) { canvas { width: auto; height: 100%; } }
+  .pv-vars { display: flex; gap: 6px 14px; flex-wrap: wrap; padding: 6px 12px 10px; font-size: 13px; min-height: 22px; color: #cbd5e1; }
+  .pv-vars b { color: #fbbf24; font-weight: 600; margin-right: 3px; }
+  .hint { color: #9fb0cf; font-size: 12px; padding: 0 12px 8px; }
+</style>
+</head>
+<body>
+  <div class="bar"><b>🎮 Sân khấu JOYCODER</b>
+    <select class="speed" title="Tốc độ"><option value="fast">Nhanh</option><option value="medium">Vừa – tô sáng</option><option value="slow">Chậm – tô sáng</option><option value="step">Từng bước</option></select>
+    <button class="next" title="Bước tiếp (chế độ từng bước)">Tiếp ▸</button>
+    <button class="run">▶ Chạy</button><button class="stop">■ Dừng</button>
+    <button class="back" title="Đưa sân khấu về trang làm bài">↩ Về trang</button>
+  </div>
+  <div class="stage"><canvas width="960" height="720" tabindex="0"></canvas></div>
+  <div class="pv-vars"></div>
+  <div class="hint">Bấm vào sân khấu rồi dùng bàn phím để chơi. Đóng cửa sổ này để đưa sân khấu về trang làm bài.</div>
+<script>
+  const q = s => document.querySelector(s);
+  const ctl = () => window.jcControl || null;
+  if (!window.opener) document.querySelector('.hint').textContent = 'Hãy mở cửa sổ này bằng nút “⧉ Tách” trên cửa sổ Sân khấu của trang làm bài.';
+  q('.run').onclick = () => { ctl() && ctl().run(); q('canvas').focus(); };
+  q('.stop').onclick = () => ctl() && ctl().stop();
+  q('.next').onclick = () => ctl() && ctl().next();
+  q('.back').onclick = () => ctl() && ctl().back();
+  q('.speed').onchange = e => ctl() && ctl().setSpeed(e.target.value);
+  window.jcReady = () => { if (ctl()) q('.speed').value = ctl().speed(); q('canvas').focus(); };
+  document.addEventListener('keydown', e => { if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault(); });
+</script>
+</body>
+</html>

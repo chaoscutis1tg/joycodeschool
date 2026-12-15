@@ -1,0 +1,140 @@
+{
+ "joy": {
+  "idle": {
+   "frames": 7,
+   "fps": 8
+  },
+  "walk": {
+   "frames": 7,
+   "fps": 10
+  },
+  "run": {
+   "frames": 7,
+   "fps": 12
+  },
+  "jump": {
+   "frames": 6,
+   "fps": 10
+  },
+  "fall": {
+   "frames": 4,
+   "fps": 8
+  },
+  "land": {
+   "frames": 4,
+   "fps": 10
+  },
+  "action": {
+   "frames": 6,
+   "fps": 12
+  },
+  "success": {
+   "frames": 6,
+   "fps": 10
+  },
+  "fail": {
+   "frames": 4,
+   "fps": 7
+  },
+  "interact": {
+   "frames": 4,
+   "fps": 6
+  },
+  "sit": {
+   "frames": 5,
+   "fps": 5
+  }
+ },
+ "mia": {
+  "idle": {
+   "frames": 7,
+   "fps": 8
+  },
+  "walk": {
+   "frames": 7,
+   "fps": 10
+  },
+  "run": {
+   "frames": 7,
+   "fps": 12
+  },
+  "jump": {
+   "frames": 6,
+   "fps": 10
+  },
+  "fall": {
+   "frames": 4,
+   "fps": 8
+  },
+  "land": {
+   "frames": 4,
+   "fps": 10
+  },
+  "action": {
+   "frames": 6,
+   "fps": 12
+  },
+  "success": {
+   "frames": 6,
+   "fps": 10
+  },
+  "fail": {
+   "frames": 4,
+   "fps": 7
+  },
+  "interact": {
+   "frames": 4,
+   "fps": 6
+  },
+  "sit": {
+   "frames": 5,
+   "fps": 5
+  }
+ },
+ "botty": {
+  "idle": {
+   "frames": 7,
+   "fps": 8
+  },
+  "walk": {
+   "frames": 7,
+   "fps": 10
+  },
+  "run": {
+   "frames": 7,
+   "fps": 12
+  },
+  "jump": {
+   "frames": 6,
+   "fps": 10
+  },
+  "fall": {
+   "frames": 4,
+   "fps": 8
+  },
+  "land": {
+   "frames": 4,
+   "fps": 10
+  },
+  "action": {
+   "frames": 6,
+   "fps": 12
+  },
+  "success": {
+   "frames": 6,
+   "fps": 10
+  },
+  "fail": {
+   "frames": 4,
+   "fps": 7
+  },
+  "interact": {
+   "frames": 4,
+   "fps": 6
+  },
+  "sit": {
+   "frames": 4,
+   "fps": 5
+  }
+ }
+}

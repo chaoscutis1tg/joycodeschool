@@ -1,0 +1,25 @@
+{
+  "name": "joycoder-game-studio",
+  "version": "3.0.0",
+  "private": true,
+  "description": "JOYCODER GAME STUDIO – bản demo: Sân chơi code, Học viện, quản trị học sinh",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "seed": "node server/seed.js",
+    "dev": "node --watch server/server.js",
+    "reset-password": "node server/reset-password.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "blockly": "^11.2.2",
+    "codemirror": "^5.65.21",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.22.3",
+    "pyodide": "^0.26.4"
+  }
+}

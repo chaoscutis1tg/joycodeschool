@@ -1,0 +1,95 @@
+{
+ "frameWidth": 128,
+ "frameHeight": 128,
+ "columns": 7,
+ "animations": {
+  "idle": {
+   "row": 0,
+   "start": 0,
+   "end": 6,
+   "frameRate": 8,
+   "repeat": -1,
+   "label": "idle"
+  },
+  "walk": {
+   "row": 1,
+   "start": 7,
+   "end": 13,
+   "frameRate": 10,
+   "repeat": -1,
+   "label": "walk"
+  },
+  "run": {
+   "row": 2,
+   "start": 14,
+   "end": 20,
+   "frameRate": 12,
+   "repeat": -1,
+   "label": "Bay"
+  },
+  "jump": {
+   "row": 3,
+   "start": 21,
+   "end": 26,
+   "frameRate": 10,
+   "repeat": 0,
+   "label": "jump"
+  },
+  "fall": {
+   "row": 4,
+   "start": 28,
+   "end": 31,
+   "frameRate": 8,
+   "repeat": 0,
+   "label": "fall"
+  },
+  "land": {
+   "row": 5,
+   "start": 35,
+   "end": 38,
+   "frameRate": 10,
+   "repeat": 0,
+   "label": "land"
+  },
+  "action": {
+   "row": 6,
+   "start": 42,
+   "end": 47,
+   "frameRate": 12,
+   "repeat": -1,
+   "label": "Quét / Phân tích"
+  },
+  "success": {
+   "row": 7,
+   "start": 49,
+   "end": 54,
+   "frameRate": 10,
+   "repeat": 0,
+   "label": "success"
+  },
+  "fail": {
+   "row": 8,
+   "start": 56,
+   "end": 59,
+   "frameRate": 7,
+   "repeat": 0,
+   "label": "fail"
+  },
+  "interact": {
+   "row": 9,
+   "start": 63,
+   "end": 66,
+   "frameRate": 6,
+   "repeat": 0,
+   "label": "interact"
+  },
+  "sit": {
+   "row": 10,
+   "start": 70,
+   "end": 73,
+   "frameRate": 5,
+   "repeat": -1,
+   "label": "Ngủ"
+  }
+ }
+}
